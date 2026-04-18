@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Abdullah Albalwi — KFUPM CS portfolio: projects, GitHub API, quotes, and contact. SWE363 Assignment 3.">
+    <title>Abdullah Albalwi | Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="nav-brand">Abdullah Albalwi</div>
+        <div class="nav-links">
+            <button type="button" class="nav-btn active" data-section="about">About</button>
+            <button type="button" class="nav-btn" data-section="projects">Projects</button>
+            <button type="button" class="nav-btn" data-section="quote">Daily Quote</button>
+            <button type="button" class="nav-btn" data-section="github">GitHub</button>
+            <button type="button" class="nav-btn" data-section="contact">Contact</button>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <span class="theme-icon" aria-hidden="true">&#9790;</span>
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <section id="about" class="section active fade-in" aria-labelledby="greeting">
+            <h1 id="greeting">Welcome!</h1>
+            <div class="about-layout">
+                <img class="about-avatar" src="assets/images/avatar.svg" alt="" width="120" height="120" loading="lazy">
+                <div class="about-card">
+                    <h2>About Me</h2>
+                    <p>I'm a Computer Science student at KFUPM with a passion for building real-life apps and websites. I'm currently focusing on mobile and web development, and I'm just beginning my entrepreneurial journey.</p>
+                    <p class="visit-timer" id="visit-timer" role="status" aria-live="polite">Session time: 0:00</p>
+                    <div class="skills-container">
+                        <h3>Skills</h3>
+                        <div class="skills-list">
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">Flutter</span>
+                            <span class="skill-tag">Firebase</span>
+                            <span class="skill-tag">Git</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section fade-in" aria-labelledby="projects-heading">
+            <h1 id="projects-heading">My Projects</h1>
+            <p class="section-hint">Filter by category and skill level, search by keyword, then sort the list.</p>
+            <div class="filter-bar" role="group" aria-label="Filter by category">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="mobile">Mobile</button>
+                <button type="button" class="filter-btn" data-filter="web">Web</button>
+            </div>
+            <div class="filter-bar difficulty-bar" role="group" aria-label="Filter by difficulty">
+                <span class="filter-label">Level:</span>
+                <button type="button" class="filter-btn difficulty-btn active" data-difficulty="all">All levels</button>
+                <button type="button" class="filter-btn difficulty-btn" data-difficulty="beginner">Beginner</button>
+                <button type="button" class="filter-btn difficulty-btn" data-difficulty="advanced">Advanced</button>
+            </div>
+            <div class="controls-row">
+                <div class="search-box">
+                    <label for="project-search" class="visually-hidden">Search projects</label>
+                    <input type="search" id="project-search" placeholder="Search projects..." aria-label="Search projects">
+                </div>
+                <div class="sort-box">
+                    <label for="project-sort">Sort by</label>
+                    <select id="project-sort" aria-label="Sort projects">
+                        <option value="year-desc">Year (newest first)</option>
+                        <option value="year-asc">Year (oldest first)</option>
+                        <option value="title-asc">Title (A–Z)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="projects-grid" id="projects-grid"></div>
+            <p class="empty-state" id="no-projects" hidden>No projects match your filters.</p>
+        </section>
+
+        <section id="quote" class="section fade-in">
+            <h1>Daily Inspiration</h1>
+            <div class="quote-card" id="quote-card">
+                <div class="loader" id="quote-loader">
+                    <div class="spinner" aria-hidden="true"></div>
+                    <p>Loading quote...</p>
+                </div>
+                <blockquote id="quote-text" hidden></blockquote>
+                <p class="quote-author" id="quote-author" hidden></p>
+                <p class="error-message" id="quote-error" hidden></p>
+                <button type="button" class="btn" id="new-quote-btn" hidden>Get New Quote</button>
+            </div>
+        </section>
+
+        <section id="github" class="section fade-in" aria-labelledby="github-heading">
+            <h1 id="github-heading">Public Repositories</h1>
+            <p class="section-hint">Live data from the GitHub API.</p>
+            <div class="github-card">
+                <div class="loader" id="github-loader">
+                    <div class="spinner" aria-hidden="true"></div>
+                    <p>Loading repositories...</p>
+                </div>
+                <p class="error-message" id="github-error" hidden></p>
+                <ul class="github-list" id="github-list" hidden></ul>
+                <p class="empty-state github-empty" id="github-empty" hidden>No public repositories found for this user.</p>
+                <button type="button" class="btn" id="github-retry-btn" hidden>Try Again</button>
+            </div>
+        </section>
+
+        <section id="contact" class="section fade-in">
+            <h1>Contact Me</h1>
+            <div class="form-card">
+                <form id="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name">
+                        <span class="error-text" id="name-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+                        <span class="error-text" id="email-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                        <span class="error-text" id="message-error"></span>
+                    </div>
+                    <button type="submit" class="btn submit-btn">Send Message</button>
+                </form>
+                <div class="success-message" id="form-success" hidden>
+                    <p>Thank you! Your message has been sent successfully.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Abdullah Albalwi. Built for SWE363 — Assignment 3.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
